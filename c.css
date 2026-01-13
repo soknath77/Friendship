@@ -1,0 +1,211 @@
+body {
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv_d5JCpGVHiw5qEG1tIIdrOC043D-eMw42g&s') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: -1;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+nav a {
+  display: inline-block;
+  margin: 0 15px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #ff6b9d, #c44569);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+nav a:hover {
+  background: linear-gradient(135deg, #c44569, #ff6b9d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  color: #c44569;
+  font-size: 1.8em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  font-family: 'Georgia', serif;
+  line-height: 1.4;
+  text-align: center;
+}
+
+header p {
+  color: #ff6b9d;
+  font-size: 1.4em;
+  margin: 15px 0;
+  text-align: center;
+  font-style: italic;
+  font-weight: bold;
+}
+
+header audio {
+  margin-top: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  animation: fadeIn 1.5s ease-in-out;
+  margin-bottom: 40px;
+}
+
+.card {
+  border: 4px solid #ff6b9d;
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.9), rgba(196, 69, 105, 0.9));
+  padding: 10px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.card::before {
+  content: '❤️';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 107, 157, 0.6);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  color: #c44569;
+  font-family: 'Georgia', serif;
+  font-size: 1.2em;
+}
+
+footer button {
+  background: linear-gradient(135deg, #ff6b9d, #c44569);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1em;
+  margin: 10px;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+footer button:hover {
+  background: linear-gradient(135deg, #c44569, #ff6b9d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating hearts animation */
+body::after {
+  content: "💕";
+  position: fixed;
+  top: 15%;
+  right: 15%;
+  font-size: 3em;
+  animation: float 10s ease-in-out infinite;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-30px) rotate(5deg); }
+  50% { transform: translateY(-60px) rotate(0deg); }
+  75% { transform: translateY(-30px) rotate(-5deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+  
+  header h1 {
+    font-size: 1.4em;
+  }
+  
+  header p {
+    font-size: 1.2em;
+  }
+  
+  nav a {
+    margin: 0 10px;
+    padding: 10px 20px;
+  }
+}
